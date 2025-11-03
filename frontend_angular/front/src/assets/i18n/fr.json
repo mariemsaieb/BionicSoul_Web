@@ -1,0 +1,23 @@
+{
+  "HOMEe": {
+    "SUBHEADING": "Redéfinir les possibilités avec les prothèses bioniques.",
+    "TITLE": "Bienvenue chez Bionic Soul",
+    "BUTTON": "Explorer nos produits"
+  },
+  "HOME": "Accueil",
+  "ABOUT": "À propos",
+  "SHOP": "Boutique",
+  "CONTACT": "Contact",
+  "ADMIN_PANEL": "Panneau Admin",
+  "ADMIN_DASHBOARD": "Tableau de bord",
+  "ADMIN_PRODUCTS": "Gestion Produits",
+  "ADMIN_ORDERS": "Gestion Commandes",
+  "ADMIN_CONTACTS": "Gestion Messages",
+  "ADMIN_RECLAMATIONS": "Gestion Réclamations",
+  "CATALOG": "Catalogue Produits",
+  "MY_RECLAMATIONS": "Mes Réclamations",
+  "PROFILE": "Profil",
+  "LOGOUT": "Déconnexion",
+  "LOGIN": "Connexion",
+  "LANGUAGE": "Langue"
+}

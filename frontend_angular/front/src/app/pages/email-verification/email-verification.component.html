@@ -1,0 +1,41 @@
+<!-- email-verification.component.html -->
+<div class="verification-container">
+  <div class="verification-card">
+    
+    <!-- Verification in progress state -->
+    <div *ngIf="isVerifying" class="verification-loading">
+      <div class="spinner-large"></div>
+      <h2>Verification in progress...</h2>
+      <p>We are verifying your email address, please wait.</p>
+    </div>
+    
+    <!-- Successful verification -->
+    <div *ngIf="verificationSuccess && !isVerifying" class="verification-success">
+      <div class="success-icon">✅</div>
+      <h2>Email verified successfully!</h2>
+      <p class="success-message">{{ successMessage }}</p>
+      <div class="countdown">
+        <p>Redirecting to login page in a few seconds...</p>
+      </div>
+      <button class="btn btn-primary" (click)="goToLogin()">
+        Log in now
+      </button>
+    </div>
+    
+    <!-- Failed verification -->
+    <div *ngIf="errorMessage && !isVerifying" class="verification-error">
+      <div class="error-icon">❌</div>
+      <h2>Verification error</h2>
+      <p class="error-message">{{ errorMessage }}</p>
+      <div class="error-actions">
+        <button class="btn btn-primary" (click)="goToLogin()">
+          Go to login
+        </button>
+        <button class="btn btn-secondary" (click)="goToSignup()">
+          Create a new account
+        </button>
+      </div>
+    </div>
+    
+  </div>
+</div>

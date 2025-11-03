@@ -1,0 +1,293 @@
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-lg-8 offset-lg-2 text-center">
+				<div class="breadcrumb-text">
+					 <h1><i class="fas fa-cogs"></i> Complaints Management</h1>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- end breadcrumb section -->
+
+<div class="admin-reclamations-container container-fluid px-4">
+  <!-- Header -->
+  
+
+  <!-- Statistics -->
+  <div *ngIf="showStats" class="stats-section">
+    <h3><i class="fas fa-chart-pie"></i> Complaints Statistics</h3>
+    <div class="stats-grid">
+      <div *ngFor="let stat of statistiques | keyvalue" class="stat-card">
+        <div class="stat-icon" [style.background-color]="getStatutColor(stat.key)">
+          <i [ngClass]="getStatutIcon(stat.key)"></i>
+        </div>
+        <div class="stat-content">
+          <h4>{{ stat.value }}</h4>
+          <p>{{ getStatutLabel(stat.key) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and search -->
+  <div class="filters-section">
+    <div class="search-filters">
+      <!-- Search -->
+      <div class="search-group">
+        <div class="search-input-group">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            [(ngModel)]="searchKeyword"
+            (keyup.enter)="onSearch()"
+            placeholder="Search by subject, description, customer name..."
+            class="search-input">
+          <button
+            type="button"
+            class="btn btn-outline-primary search-btn"
+            (click)="onSearch()"
+            [disabled]="isSearching">
+            <i *ngIf="!isSearching" class="fas fa-search"></i>
+            <i *ngIf="isSearching" class="fas fa-spinner fa-spin"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Filter by status -->
+      <div class="filter-group">
+        <select [(ngModel)]="selectedStatut" (change)="onStatutFilter()" class="form-select">
+          <option *ngFor="let statut of statuts" [value]="statut.value">
+            {{ statut.label }}
+          </option>
+        </select>
+      </div>
+      
+      <!-- Actions -->
+      <div class="action-buttons">
+        <button class="btn btn-outline-secondary" (click)="clearFilters()">
+          <i class="fas fa-times"></i> Clear filters
+        </button>
+        <button class="btn btn-outline-secondary" (click)="loadReclamations()">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+    <button class="close-btn" (click)="successMessage = ''">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+    <button class="close-btn" (click)="errorMessage = ''">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner-large"></div>
+    <p>Loading complaints...</p>
+  </div>
+
+  <!-- Complaints table -->
+  <div *ngIf="!isLoading" class="reclamations-table-container">
+    
+    <!-- No complaints message -->
+    <div *ngIf="reclamations.length === 0" class="no-reclamations">
+      <i class="fas fa-inbox"></i>
+      <h3>No complaints found</h3>
+      <p *ngIf="!searchKeyword && !selectedStatut">No complaints have been created yet.</p>
+      <p *ngIf="searchKeyword || selectedStatut">No complaints match the selected criteria.</p>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="reclamations.length > 0" class="table-responsive">
+      <table class="reclamations-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Creation Date</th>
+            <th>Processing Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reclamation of reclamations" class="reclamation-row">
+            <td class="id-cell">#{{ reclamation.id }}</td>
+            
+            <td class="client-cell">
+              <div class="client-info">
+                <strong>{{ reclamation.user?.prenom }} {{ reclamation.user?.nom }}</strong>
+                <small>{{ reclamation.user?.email }}</small>
+              </div>
+            </td>
+            
+            <td class="subject-cell">
+              <div class="subject-content">
+                <strong>{{ reclamation.sujet }}</strong>
+                <p class="description-preview">
+                  {{ reclamation.description | slice:0:100 }}
+                  <span *ngIf="reclamation.description.length > 100">...</span>
+                </p>
+                <span *ngIf="reclamation.imageUrl" class="has-image">
+                  <i class="fas fa-image"></i> Image attached
+                </span>
+              </div>
+            </td>
+            
+            <td class="status-cell">
+              <span class="status-badge" [ngClass]="getStatutClass(reclamation.statut)">
+                <i [ngClass]="getStatutIcon(reclamation.statut)"></i>
+                {{ getStatutLabel(reclamation.statut) }}
+              </span>
+            </td>
+            
+            <td class="date-cell">
+              {{ formatDate(reclamation.dateCreation) }}
+            </td>
+            
+            <td class="date-cell">
+              <span *ngIf="reclamation.dateTraitement; else noTreatment">
+                {{ formatDate(reclamation.dateTraitement) }}
+              </span>
+              <ng-template #noTreatment>
+                <span class="no-treatment">Not processed</span>
+              </ng-template>
+            </td>
+            
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="voirDetails(reclamation.id!)"
+                  title="View details">
+                  <i class="fas fa-eye"></i>
+                </button>
+                
+                <button
+                  class="btn btn-sm btn-outline-success"
+                  (click)="openStatusModal(reclamation)"
+                  title="Edit status">
+                  <i class="fas fa-edit"></i>
+                </button>
+                
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="supprimerReclamation(reclamation)"
+                  title="Delete">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!isLoading && reclamations.length > 0" class="pagination-container">
+    <div class="pagination-info">
+      Showing {{ (currentPage * pageSize) + 1 }} to {{ Math.min((currentPage + 1) * pageSize, totalElements) }} 
+      of {{ totalElements }} complaint(s)
+    </div>
+    
+    <div class="pagination-controls">
+      <button
+        class="btn btn-outline-secondary"
+        (click)="previousPage()"
+        [disabled]="currentPage === 0">
+        <i class="fas fa-chevron-left"></i> Previous
+      </button>
+      
+      <div class="page-numbers">
+        <button
+          *ngFor="let page of [].constructor(Math.min(totalPages, 10)); let i = index"
+          class="btn page-btn"
+          [class.active]="i === currentPage"
+          (click)="goToPage(i)">
+          {{ i + 1 }}
+        </button>
+        <span *ngIf="totalPages > 10" class="page-ellipsis">...</span>
+      </div>
+      
+      <button
+        class="btn btn-outline-secondary"
+        (click)="nextPage()"
+        [disabled]="currentPage >= totalPages - 1">
+        Next <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Status update modal -->
+<div *ngIf="showModal" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3><i class="fas fa-edit"></i> Edit Status</h3>
+      <button class="close-modal-btn" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="modal-body">
+      <div *ngIf="selectedReclamation" class="reclamation-info">
+        <h4>{{ selectedReclamation.sujet }}</h4>
+        <p><strong>Customer:</strong> {{ selectedReclamation.user?.prenom }} {{ selectedReclamation.user?.nom }}</p>
+        <p><strong>Date:</strong> {{ formatDate(selectedReclamation.dateCreation) }}</p>
+      </div>
+      
+      <div class="form-group">
+        <label for="newStatut">New status *</label>
+        <select [(ngModel)]="newStatut" id="newStatut" class="form-select" required>
+          <option value="EN_ATTENTE">Pending</option>
+          <option value="EN_COURS">In Progress</option>
+          <option value="RESOLUE">Resolved</option>
+          <option value="FERMEE">Closed</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="reponseAdmin">Administrator response</label>
+        <textarea
+          [(ngModel)]="reponseAdmin"
+          id="reponseAdmin"
+          class="form-control"
+          placeholder="Your response to the customer..."
+          rows="4"
+          maxlength="500"></textarea>
+        <small class="character-count">{{ reponseAdmin.length }}/500 characters</small>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeModal()">
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="updateStatut()"
+        [disabled]="!newStatut || isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        <i *ngIf="!isLoading" class="fas fa-save"></i>
+        {{ isLoading ? 'Updating...' : 'Update' }}
+      </button>
+    </div>
+  </div>
+</div>

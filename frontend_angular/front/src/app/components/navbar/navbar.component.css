@@ -1,0 +1,37 @@
+.header-icons {
+    display: flex;  
+    align-items: center;  
+    gap: 15px;  /* Ajoute de l'espace entre les éléments */
+  }
+  
+
+  
+  .header-icons .dropdown {
+    display: flex;  /* Assure que le nom de l'utilisateur reste sur la même ligne */
+    align-items: center;
+    position: relative;
+  }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  

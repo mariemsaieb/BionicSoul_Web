@@ -1,0 +1,64 @@
+<!-- single-product.component.html -->
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <div class="breadcrumb-text">
+                    <p>See more Details</p>
+                    <h1>Single Product</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end breadcrumb section -->
+<div class="single-product mt-150 mb-150" *ngIf="product">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="single-product-img">
+            <img [src]="'http://localhost:8089/bionicSoul/api/products/images/' + product.imageUrl" alt="{{ product.name }}">
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="single-product-content">
+            <h3>{{ product.name }}</h3>
+            <p class="single-product-pricing"><span>Price:</span> {{ product.price }} DT</p>
+            <p>{{ product.description }}</p>
+            <div class="single-product-form">
+              <a class="cart-btn" (click)="addToCart(product.id)"><i class="fas fa-shopping-cart"></i> Add to cart</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+	<!-- logo carousel -->
+	<div class="logo-carousel-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="logo-carousel-inner">
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end logo carousel -->

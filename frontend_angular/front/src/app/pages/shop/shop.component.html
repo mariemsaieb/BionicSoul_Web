@@ -1,0 +1,85 @@
+<!-- shop.component.html -->
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2 text-center">
+        <div class="breadcrumb-text">
+          <p>Shop Advanced Bionic Prosthetics</p>
+          <h1>Marketplace</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end breadcrumb section -->  
+
+<div class="product-section mt-150 mb-150">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="product-filters">
+          <ul>
+            <li class="active" data-filter="*">All</li>
+            <li data-filter=".strawberry">Bionic Arms</li>
+            <li data-filter=".berry">Bionic Legs</li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="row product-lists">
+      <div *ngFor="let product of displayedProducts" class="col-lg-4 col-md-6 text-center">
+        <div class="single-product-item">
+          <div class="product-image">
+            <a routerLink="/product-detail/{{ product.id }}">
+              <img [src]="'http://localhost:8089/bionicSoul/api/products/images/' + product.imageUrl"
+              
+                alt="{{ product.name }}"><p>read more</p>
+            </a>
+          </div>
+          <h3>{{ product.name }}</h3>
+          
+          <a (click)="addToCart(product.id)" class="cart-btn">
+            <i class="fas fa-shopping-cart"></i> Add to cart
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col-lg-12 text-center">
+
+        <!-- Pagination -->
+        <div class="pagination-wrap">
+          <ul>
+            <li><a href="#" (click)="onPageChange(currentPage - 1); $event.preventDefault()">Prev</a></li>
+            <li *ngFor="let i of [].constructor(totalPages); let index = index">
+              <a href="#" (click)="onPageChange(index + 1); $event.preventDefault()">{{ index + 1 }}</a>
+            </li>
+            <li><a href="#" (click)="onPageChange(currentPage + 1); $event.preventDefault()">Next</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br><br>
+<!-- logo carousel -->
+<div class="logo-carousel-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="logo-carousel-inner">
+          <div class="single-logo-item">
+      
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end logo carousel -->

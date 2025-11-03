@@ -1,0 +1,194 @@
+<!-- dashboard.component.html (simplified) -->
+<div class="breadcrumb-section breadcrumb-bg">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2 text-center">
+        <div class="breadcrumb-text">
+          <h1>Admin Dashboard</h1>
+          <p *ngIf="stats.newContactsCount > 0" class="badge badge-warning">
+            {{ stats.newContactsCount }} new message(s)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard Overview -->
+<div class="cart-section mt-150 mb-150">
+  <div class="container">
+    
+    <!-- General statistics -->
+    <div class="row mb-5">
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card bg-primary text-white">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h4>{{ stats.totalProducts }}</h4>
+                <p>Products</p>
+              </div>
+              <div>
+                <i class="fas fa-box fa-2x"></i>
+              </div>
+            </div>
+            <a routerLink="/admin/products" class="text-white">
+              <small>Manage products <i class="fas fa-arrow-right"></i></small>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card bg-success text-white">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h4>{{ stats.totalOrders }}</h4>
+                <p>Orders</p>
+                <small>{{ stats.pendingOrders }} pending</small>
+              </div>
+              <div>
+                <i class="fas fa-shopping-cart fa-2x"></i>
+              </div>
+            </div>
+            <a routerLink="/admin/orders" class="text-white">
+              <small>Manage orders <i class="fas fa-arrow-right"></i></small>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card bg-info text-white">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h4>{{ stats.totalContacts }}</h4>
+                <p>Messages</p>
+                <small>{{ stats.newContactsCount }} new</small>
+              </div>
+              <div>
+                <i class="fas fa-envelope fa-2x"></i>
+              </div>
+            </div>
+            <a routerLink="/admin/contacts" class="text-white">
+              <small>Manage contacts <i class="fas fa-arrow-right"></i></small>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card bg-warning text-white">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h4>{{ stats.todayOrders }}</h4>
+                <p>Orders today</p>
+              </div>
+              <div>
+                <i class="fas fa-calendar-day fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick navigation -->
+    <div class="row mb-5">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header">
+            <h5>Quick navigation</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-lg-4 mb-3">
+                <a routerLink="/admin/products" class="btn btn-outline-primary btn-block">
+                  <i class="fas fa-box mr-2"></i> Product Management
+                </a>
+              </div>
+              <div class="col-lg-4 mb-3">
+                <a routerLink="/admin/orders" class="btn btn-outline-success btn-block">
+                  <i class="fas fa-shopping-cart mr-2"></i> Order Management
+                </a>
+              </div>
+              <div class="col-lg-4 mb-3">
+                <a routerLink="/admin/contacts" class="btn btn-outline-info btn-block">
+                  <i class="fas fa-envelope mr-2"></i> Message Management
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview of recent data -->
+    <div class="row">
+      <!-- Recent contacts -->
+      <div class="col-lg-6 mb-4">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5>Recent messages</h5>
+            <a routerLink="/admin/contacts" class="btn btn-sm btn-outline-primary">View all</a>
+          </div>
+          <div class="card-body">
+            <div *ngIf="recentContacts.length === 0" class="text-muted text-center py-3">
+              No recent messages
+            </div>
+            <div *ngFor="let contact of recentContacts" class="border-bottom pb-2 mb-2">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <strong>{{ contact.name }}</strong>
+                  <span class="badge badge-sm ml-2" [ngClass]="getStatusBadgeClass(contact.status)">
+                    {{ contact.status }}
+                  </span>
+                  <br>
+                  <small class="text-muted">{{ contact.email }}</small>
+                  <br>
+                  <small>{{ contact.subject || 'No subject' }}</small>
+                </div>
+                <div class="text-right">
+                  <small class="text-muted">{{ contact.createdAt | date: 'dd/MM HH:mm' }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent orders -->
+      <div class="col-lg-6 mb-4">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5>Recent orders</h5>
+            <a routerLink="/admin/orders" class="btn btn-sm btn-outline-success">View all</a>
+          </div>
+          <div class="card-body">
+            <div *ngIf="recentOrders.length === 0" class="text-muted text-center py-3">
+              No recent orders
+            </div>
+            <div *ngFor="let order of recentOrders" class="border-bottom pb-2 mb-2">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <strong>#{{ order.id }}</strong>
+                  <span class="badge badge-sm ml-2" [ngClass]="getStatusBadgeClass(order.status)">
+                    {{ order.status }}
+                  </span>
+                  <br>
+                  <small>{{ order.orderItems?.length || 0 }} product(s)</small>
+                </div>
+                <div class="text-right">
+                  <small class="text-muted">{{ order.orderDate | date: 'dd/MM HH:mm' }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

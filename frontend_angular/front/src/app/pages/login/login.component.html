@@ -1,0 +1,76 @@
+<!-- login.component.html -->
+<div class="login-container">
+  <div class="login-card">
+    <h2>Log in</h2>
+    
+    <!-- Messages -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+      
+      <!-- Button to resend verification email -->
+      <div *ngIf="showResendEmail" class="resend-email-section">
+        <p class="resend-text">Didn't receive the verification email?</p>
+        <button 
+          type="button" 
+          class="btn btn-link resend-btn"
+          (click)="resendVerificationEmail()"
+          [disabled]="isLoading">
+          Resend verification email
+        </button>
+      </div>
+    </div>
+
+    <!-- Google login: -->
+      <!--<div class="google-login-section">
+      <div id="google-signin-button"></div>
+      <div class="divider">
+        <span>or</span>
+      </div>
+    </div>-->
+
+    <!-- Normal login form -->
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email"
+          [(ngModel)]="user.email" 
+          name="email" 
+          required 
+          email
+          class="form-control"
+          placeholder="your@email.com"
+          [class.is-invalid]="!user.email && loginForm.submitted">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password"
+          [(ngModel)]="user.password" 
+          name="password" 
+          required
+          class="form-control"
+          placeholder="Your password"
+          [class.is-invalid]="!user.password && loginForm.submitted">
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary btn-block"
+        [disabled]="isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        {{ isLoading ? 'Logging in...' : 'Log in' }}
+      </button>
+    </form>
+
+    <div class="login-link">
+      <p>Don't have an account? <a routerLink="/signup">Sign up</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,152 @@
+<!-- order-management.component.html -->
+<div class="breadcrumb-section breadcrumb-bg">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2 text-center">
+        <div class="breadcrumb-text">
+          <h1>Order Management</h1>
+          <p>Manage orders</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Management Section -->
+<div class="cart-section mt-150 mb-150">
+  <div class="container">
+    <!-- Filters -->
+    <div class="row mb-4">
+      <div class="col-lg-3">
+        <label for="statusFilter">Filter by status:</label>
+        <select id="statusFilter" 
+                class="form-control" 
+                [(ngModel)]="selectedStatus" 
+                (change)="applyFilters()">
+          <option value="">All statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="SHIPPED">Shipped</option>
+          <option value="DELIVERED">Delivered</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+      <div class="col-lg-3">
+        <label for="dateFilter">Filter by date:</label>
+        <input type="date" 
+               id="dateFilter" 
+               class="form-control" 
+               [(ngModel)]="searchDate" 
+               (change)="applyFilters()">
+      </div>
+      <div class="col-lg-3 d-flex align-items-end">
+        <button class="btn btn-secondary" (click)="clearFilters()">
+          <i class="fas fa-refresh"></i> Reset
+        </button>
+      </div>
+      <div class="col-lg-3 d-flex align-items-end justify-content-end">
+        <span class="badge badge-info">Total: {{ orders.length }} orders</span>
+      </div>
+    </div>
+
+    <div class="cart-table-wrap">
+      <table class="cart-table">
+        <thead class="cart-table-head">
+          <tr class="table-head-row">
+            <th class="product-name">ID</th>
+            <th class="product-price">Date</th>
+            <th class="product-quantity">Status</th>
+            <th class="product-total">Products</th>
+            <th class="product-total">Total Amount</th>
+            <th class="product-total">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table-body-row" *ngFor="let order of paginatedOrders">
+            <td class="product-name">#{{ order.id }}</td>
+            <td class="product-price">{{ order.orderDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td class="product-quantity">
+              <span class="badge" [ngClass]="getStatusBadgeClass(order.status)">
+                {{ order.status }}
+              </span>
+            </td>
+            <td class="product-total">
+              <div class="order-items">
+                <div *ngFor="let item of order.orderItems" class="order-item">
+                  <small>{{ item.product?.name }} (x{{ item.quantity }})</small>
+                </div>
+              </div>
+            </td>
+            <td class="product-total">
+              <strong>{{ getTotalAmount(order) | currency:'Dt ':'symbol':'1.2-2' }}</strong>
+            </td>
+            <td class="product-total">
+              <select [(ngModel)]="order.status" 
+                      (change)="updateOrderStatus(order)"
+                      class="form-control form-control-sm mb-2">
+                <option value="PENDING">Pending</option>
+                <option value="SHIPPED">Shipped</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Pagination -->
+      <div class="pagination-wrap mt-4" *ngIf="totalPages > 1">
+        <nav aria-label="Page navigation">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <a class="page-link" (click)="previousPage()" style="cursor: pointer;">Previous</a>
+            </li>
+            <li class="page-item" 
+                *ngFor="let page of pages" 
+                [class.active]="page === currentPage">
+              <a class="page-link" (click)="goToPage(page)" style="cursor: pointer;">{{ page }}</a>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <a class="page-link" (click)="nextPage()" style="cursor: pointer;">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <!-- Pagination info -->
+      <div class="text-center mt-2">
+        <small class="text-muted">
+          Showing {{ (currentPage - 1) * itemsPerPage + 1 }} to 
+          {{ getMathMin(currentPage * itemsPerPage, orders.length) }} 
+          of {{ orders.length }} orders
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- logo carousel -->
+	<div class="logo-carousel-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="logo-carousel-inner">
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+						<div class="single-logo-item">
+							
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end logo carousel -->

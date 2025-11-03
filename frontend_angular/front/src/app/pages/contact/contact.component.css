@@ -1,0 +1,66 @@
+/* CSS pour le bouton de contact */
+.boxed-btn {
+  background: linear-gradient(135deg, #efcb39, #f1ce1f);
+  color: #ffffff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  position: relative;
+  overflow: hidden;
+  min-width: 180px;
+}
+
+.boxed-btn:hover {
+  background: linear-gradient(135deg, #eac72f, #ebc034);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.boxed-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(237, 196, 50, 0.3);
+}
+
+/* État désactivé pour le bouton */
+.boxed-btn:disabled {
+  background: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.boxed-btn:disabled:hover {
+  background: #cccccc;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Animation de chargement */
+.boxed-btn span {
+  display: inline-block;
+  transition: opacity 0.3s ease;
+}
+
+/* Effet de brillance au survol */
+.boxed-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.boxed-btn:hover::before {
+  left: 100%;
+}

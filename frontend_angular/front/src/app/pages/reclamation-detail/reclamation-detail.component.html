@@ -1,0 +1,186 @@
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-lg-8 offset-lg-2 text-center">
+				<div class="breadcrumb-text">
+					 <h1><i class="fas fa-cogs"></i> Complaints </h1>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- end breadcrumb section -->
+<div class="reclamation-detail-container">
+  <!-- Back button -->
+  <div class="back-section">
+    <button class="btn btn-outline-secondary back-btn" (click)="retourListe()">
+      <i class="fas fa-arrow-left"></i> Back to list
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner-large"></div>
+    <p>Loading complaint...</p>
+  </div>
+
+  <!-- Complaint details -->
+  <div *ngIf="!isLoading && reclamation" class="reclamation-detail-card">
+    
+    <!-- Header -->
+    <div class="detail-header">
+      <div class="header-main">
+        <h1>{{ reclamation.sujet }}</h1>
+        <div class="reclamation-meta">
+          <span class="reclamation-id">#{{ reclamation.id }}</span>
+          <span class="status-badge" [ngClass]="getStatutClass(reclamation.statut)">
+            <i [ngClass]="getStatutIcon(reclamation.statut)"></i>
+            {{ getStatutLabel(reclamation.statut) }}
+          </span>
+        </div>
+      </div>
+      
+      <div *ngIf="isAdmin" class="header-actions">
+        <button class="btn btn-primary" (click)="openUpdateModal()">
+          <i class="fas fa-edit"></i> Update Status
+        </button>
+      </div>
+    </div>
+
+    <!-- Main information -->
+    <div class="detail-content">
+      
+      <!-- Customer information -->
+      <div class="info-section">
+        <h3><i class="fas fa-user"></i> Customer Information</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Full name:</label>
+            <span>{{ reclamation.user?.prenom }} {{ reclamation.user?.nom }}</span>
+          </div>
+          <div class="info-item">
+            <label>Email:</label>
+            <span>{{ reclamation.user?.email }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="info-section">
+        <h3><i class="fas fa-align-left"></i> Description</h3>
+        <div class="description-content">
+          {{ reclamation.description }}
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div *ngIf="reclamation.imageUrl" class="info-section">
+        <h3><i class="fas fa-image"></i> Attached Image</h3>
+        <div class="image-section">
+          <img 
+            [src]="'http://localhost:8089/bionicSoul' + reclamation.imageUrl" 
+            alt="Complaint image"
+            class="detail-image"
+            (click)="openImageFullscreen(reclamation.imageUrl!)">
+          <p class="image-hint">Click on image to enlarge</p>
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <div class="info-section">
+        <h3><i class="fas fa-calendar-alt"></i> Timeline</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-icon created">
+              <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Complaint created</h4>
+              <p>{{ formatDate(reclamation.dateCreation) }}</p>
+            </div>
+          </div>
+          
+          <div *ngIf="reclamation.dateTraitement" class="timeline-item">
+            <div class="timeline-icon processed">
+              <i class="fas fa-cog"></i>
+            </div>
+            <div class="timeline-content">
+              <h4>Complaint processed</h4>
+              <p>{{ formatDate(reclamation.dateTraitement) }}</p>
+              <small *ngIf="reclamation.admin">
+                By {{ reclamation.admin.prenom }} {{ reclamation.admin.nom }}
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin response -->
+      <div *ngIf="reclamation.reponseAdmin" class="info-section">
+        <h3><i class="fas fa-reply"></i> Administrator Response</h3>
+        <div class="admin-response">
+          {{ reclamation.reponseAdmin }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Status update modal (Admin) -->
+<div *ngIf="showModal && isAdmin" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3><i class="fas fa-edit"></i> Update Status</h3>
+      <button class="close-modal-btn" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="newStatut">New status *</label>
+        <select [(ngModel)]="newStatut" id="newStatut" class="form-select" required>
+          <option value="EN_ATTENTE">Pending</option>
+          <option value="EN_COURS">In progress</option>
+          <option value="RESOLUE">Resolved</option>
+          <option value="FERMEE">Closed</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="reponseAdmin">Response to customer</label>
+        <textarea
+          [(ngModel)]="reponseAdmin"
+          id="reponseAdmin"
+          class="form-control"
+          placeholder="Your response to the customer..."
+          rows="5"
+          maxlength="1000"></textarea>
+        <small class="character-count">{{ reponseAdmin.length }}/1000 characters</small>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeModal()">
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="updateStatut()"
+        [disabled]="!newStatut || isUpdating">
+        <span *ngIf="isUpdating" class="spinner"></span>
+        <i *ngIf="!isUpdating" class="fas fa-save"></i>
+        {{ isUpdating ? 'Updating...' : 'Update' }}
+      </button>
+    </div>
+  </div>
+</div>

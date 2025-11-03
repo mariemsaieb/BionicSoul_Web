@@ -1,0 +1,104 @@
+<!-- navbar.component.html - Version mise à jour -->
+<div class="top-header-area" id="sticker">
+  <div class="container">
+    <div class="site-logo">
+      <a routerLink="/">
+        <img src="assets/img/logo-bionic-soul2.png" alt="Logo" />
+      </a>
+    </div>
+    <div class="row">
+      <div class="col-lg-12 col-sm-12 text-center">
+        <div class="main-menu-wrap">
+          <!-- Navbar Start -->
+          <nav class="main-menu">
+            <ul>
+              <!-- Menu commun -->
+              <li><a routerLink="/">{{ 'HOME' | translate }}</a></li>
+              <li><a routerLink="/about">{{ 'ABOUT' | translate }}</a></li>
+              
+              <!-- Menu Admin -->
+              <ng-container *ngIf="isAdmin()">
+                <li class="dropdown">
+                  <a href="#">{{ 'ADMIN_PANEL' | translate }}</a>
+                  <ul class="sub-menu">
+                    <li><a routerLink="/admin/dashboard">{{ 'ADMIN_DASHBOARD' | translate }}</a></li>
+                    <li><a routerLink="/admin/products">{{ 'ADMIN_PRODUCTS' | translate }}</a></li>
+                    <li><a routerLink="/admin/orders">{{ 'ADMIN_ORDERS' | translate }}</a></li>
+                    <li><a routerLink="/admin/contacts">{{ 'ADMIN_CONTACTS' | translate }}</a></li>
+                    <li><a routerLink="/admin/reclamations">{{ 'ADMIN_RECLAMATIONS' | translate }}</a></li>
+                  </ul>
+                </li>
+                <li><a routerLink="/slider">{{ 'CATALOG' | translate }}</a></li>
+              </ng-container>
+              
+              <!-- Menu Client -->
+              <ng-container *ngIf="isClient()">
+                <li><a routerLink="/shop">{{ 'SHOP' | translate }}</a></li>
+                <li><a routerLink="/slider">{{ 'CATALOG' | translate }}</a></li>
+                <li><a routerLink="/reclamations">{{ 'MY_RECLAMATIONS' | translate }}</a></li>
+                <li><a routerLink="/contact">{{ 'CONTACT' | translate }}</a></li>
+                
+                <!-- Dropdown pour la langue (clients seulement) -->
+                <!--<li class="dropdown">
+                  <a href="#">{{ 'LANGUAGE' | translate }}</a>
+                  <ul class="sub-menu">
+                    <li><a (click)="changeLanguage('en')">English</a></li>
+                    <li><a (click)="changeLanguage('fr')">Français</a></li>
+                    <li><a (click)="changeLanguage('ar')">العربية</a></li>
+                  </ul>
+                </li>-->
+              </ng-container>
+              
+              <!-- Menu utilisateur non connecté -->
+              <ng-container *ngIf="!isAuthenticated">
+                <li><a routerLink="/shop">{{ 'SHOP' | translate }}</a></li>
+                <li><a routerLink="/slider">{{ 'CATALOG' | translate }}</a></li>
+                <li><a routerLink="/contact">{{ 'CONTACT' | translate }}</a></li>
+                
+                <!-- Dropdown pour la langue <li class="dropdown">
+                  <a href="#">{{ 'LANGUAGE' | translate }}</a>
+                  <ul class="sub-menu">
+                    <li><a (click)="changeLanguage('en')">English</a></li>
+                    <li><a (click)="changeLanguage('fr')">Français</a></li>
+                    <li><a (click)="changeLanguage('ar')">العربية</a></li>
+                  </ul>
+                </li>-->
+                
+              </ng-container>
+              
+              <!-- Icônes + Login / Nom de l'utilisateur (toujours à droite) -->
+              <li>
+                <div class="header-icons">
+                  <!-- Cart (visible pour clients et non connectés) -->
+                  <a *ngIf="!isAdmin()" routerLink="/cart"><i class="fas fa-shopping-cart"></i></a>
+                  
+                  <!-- Profil / Login -->
+                  <ng-container *ngIf="isAuthenticated; else loginTemplate">
+                    <div class="dropdown">
+                      <a href="#" class="user-name">
+                        <i class="fas fa-user"></i> {{ userName }}
+                        <span *ngIf="isAdmin()" class="admin-badge">(Admin)</span>
+                      </a>
+                      <ul class="sub-menu">
+                        <li *ngIf="isClient()"><a routerLink="/profile">{{ 'PROFILE' | translate }}</a></li>
+                        <li *ngIf="isAdmin()"><a routerLink="/admin/dashboard">{{ 'ADMIN_DASHBOARD' | translate }}</a></li>
+                        <li><a (click)="logout()">{{ 'LOGOUT' | translate }}</a></li>
+                      </ul>
+                    </div>
+                  </ng-container>
+                  
+                  <ng-template #loginTemplate>
+                    <a routerLink="/login" class="login-btn">
+                      <i class="fas fa-user"></i> {{ 'LOGIN' | translate }}
+                    </a>
+                  </ng-template>
+                </div>
+              </li>
+            </ul>
+          </nav>
+          <!-- Navbar End -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

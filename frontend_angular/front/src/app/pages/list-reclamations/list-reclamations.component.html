@@ -1,0 +1,147 @@
+<!-- complaints-list.component.html -->
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-lg-8 offset-lg-2 text-center">
+				<div class="breadcrumb-text">
+					 <h1><i class="fas fa-cogs"></i> Complaints </h1>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- end breadcrumb section -->
+
+<div class="reclamations-container">
+  <!-- Header -->
+ 
+<button class="btn btn-primary" (click)="nouvelleReclamation()">
+        <i class="fas fa-plus"></i> New Complaint
+      </button>
+  <!-- Search bar -->
+  <div class="search-section">
+    <div class="search-bar">
+      <div class="search-input-group">
+        <i class="fas fa-search search-icon"></i>
+        <input
+          type="text"
+          [(ngModel)]="searchKeyword"
+          (keyup.enter)="onSearch()"
+          placeholder="Search in your complaints..."
+          class="search-input">
+        <button
+          type="button"
+          class="btn btn-outline-primary search-btn"
+          (click)="onSearch()"
+          [disabled]="isSearching">
+          <i *ngIf="!isSearching" class="fas fa-search"></i>
+          <i *ngIf="isSearching" class="fas fa-spinner fa-spin"></i>
+        </button>
+        <button
+          *ngIf="searchKeyword"
+          type="button"
+          class="btn btn-outline-secondary clear-btn"
+          (click)="clearSearch()">
+          <i class="fas fa-times"></i>
+        </button>
+         <button class="btn btn-outline-secondary refresh-btn" (click)="refresh()">
+      <i class="fas fa-sync-alt"></i> Refresh
+    </button>
+    
+      </div>
+    </div>
+    
+   
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner-large"></div>
+    <p>Loading complaints...</p>
+  </div>
+
+  <!-- Complaints list -->
+  <div *ngIf="!isLoading" class="reclamations-grid">
+    
+    <!-- Message if no complaints -->
+    <div *ngIf="reclamations.length === 0" class="no-reclamations">
+      <i class="fas fa-inbox"></i>
+      <h3>No complaints found</h3>
+      <p *ngIf="!searchKeyword">You haven't created any complaints yet.</p>
+      <p *ngIf="searchKeyword">No complaints match your search.</p>
+      <button class="btn btn-primary" (click)="nouvelleReclamation()">
+        <i class="fas fa-plus"></i> Create my first complaint
+      </button>
+    </div>
+
+    <!-- Complaint cards -->
+    <div *ngFor="let reclamation of reclamations" class="reclamation-card" (click)="voirDetails(reclamation.id!)">
+      
+      <!-- Card header -->
+      <div class="card-header">
+        <div class="card-title">
+          <h3>{{ reclamation.sujet }}</h3>
+          <span class="reclamation-id">#{{ reclamation.id }}</span>
+        </div>
+        <div class="status-badge" [ngClass]="getStatutClass(reclamation.statut)">
+          <i [ngClass]="getStatutIcon(reclamation.statut)"></i>
+          {{ getStatutLabel(reclamation.statut) }}
+        </div>
+      </div>
+
+      <!-- Card content -->
+      <div class="card-content">
+        <p class="description">{{ reclamation.description | slice:0:150 }}
+          <span *ngIf="reclamation.description.length > 150">...</span>
+        </p>
+        
+        <!-- Image if present -->
+        <div *ngIf="reclamation.imageUrl" class="image-container">
+          <img [src]="'http://localhost:8089/bionicSoul' + reclamation.imageUrl" 
+               alt="Complaint image" 
+               class="reclamation-image">
+        </div>
+      </div>
+
+      <!-- Card footer -->
+      <div class="card-footer">
+        <div class="date-info">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Created on {{ formatDate(reclamation.dateCreation) }}</span>
+        </div>
+        
+        <div *ngIf="reclamation.dateTraitement" class="date-info">
+          <i class="fas fa-calendar-check"></i>
+          <span>Processed on {{ formatDate(reclamation.dateTraitement) }}</span>
+        </div>
+        
+        <div class="card-actions">
+          <button class="btn btn-sm btn-outline-primary view-btn">
+            <i class="fas fa-eye"></i> View details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!isLoading && reclamations.length > 0" class="pagination-container">
+    <div class="pagination-info">
+      Showing {{ (currentPage * pageSize) + 1 }} to {{ Math.min((currentPage + 1) * pageSize, totalElements) }} 
+      of {{ totalElements }} complaint(s)
+    </div>
+    
+    <div class="pagination-controls">
+      <button
+        class="btn btn-outline-secondary"
+        (click)="previousPage()"
+        [disabled]="currentPage === 0">
+        <i class="fas fa-chevron-left"></i> Previous
+      </button>

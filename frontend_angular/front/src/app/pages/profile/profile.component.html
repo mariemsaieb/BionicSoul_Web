@@ -1,0 +1,364 @@
+<!-- profile.component.html -->
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2 text-center">
+        <div class="breadcrumb-text">
+          <h1>My Profile</h1>
+          <p>Manage your personal information and track your orders</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end breadcrumb section -->
+
+<!-- profile-section -->
+<div class="profile-section mt-80 mb-150">
+  <div class="container">
+    <div class="row">
+      <!-- Profile Section -->
+      <div class="col-lg-4">
+        <div class="profile-card" *ngIf="user">
+          <div class="profile-header">
+            <div class="profile-avatar">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <h3>{{ user.prenom }} {{ user.nom }}</h3>
+            <p class="profile-email">{{ user.email }}</p>
+          </div>
+
+          <!-- Profile information -->
+          <div class="profile-details" *ngIf="!isEditingProfile">
+            <h4><i class="fas fa-user"></i> Personal Information</h4>
+            <div class="detail-item">
+              <span class="label">Last Name:</span>
+              <span class="value">{{ user.nom }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">First Name:</span>
+              <span class="value">{{ user.prenom }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Email:</span>
+              <span class="value">{{ user.email }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Phone:</span>
+              <span class="value">{{ user.numero || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Country:</span>
+              <span class="value">{{ user.pays || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Address:</span>
+              <span class="value">{{ user.adresse || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Postal Code:</span>
+              <span class="value">{{ user.codePostal || 'Not provided' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">City:</span>
+              <span class="value">{{ user.ville || 'Not provided' }}</span>
+            </div>
+            
+            <button class="btn btn-primary btn-edit" (click)="enableEditMode()">
+              <i class="fas fa-edit"></i> Edit my profile
+            </button>
+          </div>
+
+          <!-- Edit form -->
+          <div class="profile-edit-form" *ngIf="isEditingProfile">
+            <h4><i class="fas fa-edit"></i> Edit profile</h4>
+            <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" class="form-control" formControlName="nom" required>
+              </div>
+              
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" class="form-control" formControlName="prenom" required>
+              </div>
+              
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" class="form-control" formControlName="numero">
+              </div>
+              
+              <div class="form-group">
+                <label>Country</label>
+                <select class="form-control" formControlName="pays">
+                  <option value="">Select a country</option>
+                  <option value="Tunisia">Tunisia</option>
+                  <option value="France">France</option>
+                  <option value="Algeria">Algeria</option>
+                  <option value="Morocco">Morocco</option>
+                  <option value="Canada">Canada</option>
+                  <!-- Add other countries as needed -->
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label>Address</label>
+                <textarea class="form-control" formControlName="adresse" rows="2" 
+                          placeholder="Your complete address"></textarea>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Postal Code</label>
+                    <input type="text" class="form-control" formControlName="codePostal">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>City</label>
+                    <input type="text" class="form-control" formControlName="ville">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="btn btn-success" [disabled]="profileForm.invalid || isUpdating">
+                  <i class="fas fa-save"></i> 
+                  <span *ngIf="!isUpdating">Save</span>
+                  <span *ngIf="isUpdating">Saving...</span>
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+                  <i class="fas fa-times"></i> Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div *ngIf="!user" class="loading-container">
+            <div class="loading-spinner"></div>
+            <p>Loading information...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+      <div class="col-lg-8">
+    
+
+        <div class="orders-section">
+          <div *ngIf="orders.length > 0; else noOrders">
+            <!-- Filters and sorting -->
+            <div class="filter-section mb-4">
+              <div class="row align-items-end">
+                <div class="col-md-4">
+                  <label for="statusFilter">Filter by status:</label>
+                  <select id="statusFilter" class="form-control" [(ngModel)]="selectedStatus" (change)="applyFiltersAndSort()">
+                    <option value="">All statuses</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="SHIPPED">Shipped</option>
+                    <option value="DELIVERED">Delivered</option>
+                    <option value="CANCELLED">Cancelled</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label for="sortBy">Sort by:</label>
+                  <select id="sortBy" class="form-control" [(ngModel)]="sortBy" (change)="applyFiltersAndSort()">
+                    <option value="date_desc">Date (Most recent)</option>
+                    <option value="date_asc">Date (Oldest)</option>
+                    <option value="total_desc">Amount (Highest)</option>
+                    <option value="total_asc">Amount (Lowest)</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <button class="btn btn-secondary btn-block" (click)="clearFilters()">
+                    <i class="fas fa-refresh"></i> Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="orders-table-wrap">
+              <h2><i class="fas fa-list"></i> My Orders</h2>
+              <div class="table-responsive">
+                <table class="table orders-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Total Amount</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let order of paginatedOrders" class="order-row">
+                      <td>
+                        <strong>#{{ order.id }}</strong>
+                        <br>
+                        <small class="text-muted">{{ order.orderItems?.length || 0 }} product(s)</small>
+                      </td>
+                      <td>
+                        <span class="badge" [ngClass]="getStatusBadgeClass(order.status)">
+                          {{ getStatusText(order.status) }}
+                        </span>
+                      </td>
+                      <td>
+                        {{ order.orderDate | date:'dd/MM/yyyy' }}
+                        <br>
+                        <small class="text-muted">{{ order.orderDate | date:'HH:mm' }}</small>
+                      </td>
+                      <td>
+                        <strong>{{ getOrderTotal(order) | currency:'Dt ':'symbol':'1.2-2' }}</strong>
+                      </td>
+                      <td>
+                        <button class="btn btn-info btn-sm" (click)="selectOrder(order)" data-toggle="modal" data-target="#orderDetailsModal">
+                          <i class="fas fa-eye"></i> Details
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pagination -->
+              <div class="pagination-wrap mt-4" *ngIf="totalPages > 1">
+                <nav aria-label="Page navigation">
+                  <ul class="pagination justify-content-center">
+                    <li class="page-item" [class.disabled]="currentPage === 1">
+                      <a class="page-link" (click)="previousPage()" style="cursor: pointer;">Previous</a>
+                    </li>
+                    <li class="page-item" *ngFor="let page of pages" [class.active]="page === currentPage">
+                      <a class="page-link" (click)="goToPage(page)" style="cursor: pointer;">{{ page }}</a>
+                    </li>
+                    <li class="page-item" [class.disabled]="currentPage === totalPages">
+                      <a class="page-link" (click)="nextPage()" style="cursor: pointer;">Next</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+
+              <!-- Pagination info -->
+              <div class="text-center mt-2">
+                <small class="text-muted">
+                  Showing {{ (currentPage - 1) * itemsPerPage + 1 }} to {{ getMathMin(currentPage * itemsPerPage, filteredOrders.length) }} of {{ filteredOrders.length }} orders
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="row mt-5" *ngIf="orders.length > 0">
+      <div class="col-12">
+        <div class="quick-actions-section">
+          <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+          <div class="row">
+            <div class="col-md-3">
+              <a routerLink="/shop" class="quick-action-card">
+                <i class="fas fa-shopping-cart"></i>
+                <h5>Continue shopping</h5>
+                <p>Discover our new products</p>
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a routerLink="/contact" class="quick-action-card">
+                <i class="fas fa-envelope"></i>
+                <h5>Contact support</h5>
+                <p>Need help? Contact us</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order details modal -->
+  <div class="modal fade" id="orderDetailsModal" tabindex="-1" role="dialog" *ngIf="selectedOrder">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="fas fa-receipt"></i>
+            Order details #{{ selectedOrder.id }}
+            <span class="badge ml-2" [ngClass]="getStatusBadgeClass(selectedOrder.status)">
+              {{ getStatusText(selectedOrder.status) }}
+            </span>
+          </h5>
+          <button type="button" class="close" data-dismiss="modal">
+            <span>&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong><i class="fas fa-calendar"></i> Order date:</strong><br>
+              {{ selectedOrder.orderDate | date:'dd/MM/yyyy at HH:mm' }}
+            </div>
+            <div class="col-md-6">
+              <strong><i class="fas fa-info-circle"></i> Status:</strong><br>
+              <span class="badge" [ngClass]="getStatusBadgeClass(selectedOrder.status)">
+                {{ getStatusText(selectedOrder.status) }}
+              </span>
+            </div>
+          </div>
+          <hr>
+          <h6><i class="fas fa-box"></i> Ordered products:</h6>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Unit price</th>
+                  <th>Quantity</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of selectedOrder.orderItems">
+                  <td>{{ item.product?.name || 'Product unavailable' }}</td>
+                  <td>{{ item.product?.price | currency:'Dt':'symbol':'1.2-2' }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td><strong>{{ getItemTotal(item) | currency:'Dt':'symbol':'1.2-2' }}</strong></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="table-success">
+                  <th colspan="3"><i class="fas fa-calculator"></i> Order total:</th>
+                  <th>{{ getOrderTotal(selectedOrder) | currency:'Dt':'symbol':'1.2-2' }}</th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            <i class="fas fa-times"></i> Close
+          </button>
+          <button type="button" class="btn btn-primary" *ngIf="selectedOrder.status === 'DELIVERED'" onclick="window.print()">
+            <i class="fas fa-print"></i> Print invoice
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No orders template -->
+  <ng-template #noOrders>
+    <div class="no-orders-container text-center">
+      <div class="no-orders-content">
+        <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+        <h3>No orders found</h3>
+        <p class="text-muted mb-4">You haven't placed any orders yet. Discover our products!</p>
+        <a routerLink="/shop" class="btn btn-primary btn-lg">
+          <i class="fas fa-shopping-bag"></i> Start shopping
+        </a>
+      </div>
+    </div>
+  </ng-template>
+</div>
+<!-- end profile section -->

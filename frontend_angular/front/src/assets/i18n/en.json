@@ -1,0 +1,23 @@
+{
+  "HOMEe": {
+    "SUBHEADING": "Redefining possibilities with bionic prosthetics.",
+    "TITLE": "Welcome to Bionic Soul",
+    "BUTTON": "Explore Our Products"
+  },
+  "HOME": "Home",
+  "ABOUT": "About Us",
+  "SHOP": "Shop",
+  "CONTACT": "Contact",
+  "ADMIN_PANEL": "Admin Panel",
+  "ADMIN_DASHBOARD": "Dashboard",
+  "ADMIN_PRODUCTS": "Product Management",
+  "ADMIN_ORDERS": "Order Management",
+  "ADMIN_CONTACTS": "Message Management",
+  "ADMIN_RECLAMATIONS": "Reclamation Management",
+  "CATALOG": "Product Catalog",
+  "MY_RECLAMATIONS": "My Reclamations",
+  "PROFILE": "Profile",
+  "LOGOUT": "Logout",
+  "LOGIN": "Login",
+  "LANGUAGE": "Language"
+}

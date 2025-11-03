@@ -1,0 +1,472 @@
+/* styles.css - Styles globaux pour l'authentification */
+/* Import de la police Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Variables CSS modifiées avec bleu foncé et jaune */
+:root {
+  --primary-color: #1e3a8a; /* Bleu foncé */
+  --secondary-color: #fbbf24; /* Jaune */
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+  --warning-color: #f59e0b;
+  --light-color: #f8fafc;
+  --dark-color: #1e293b;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Application de la police globale */
+* {
+  font-family: var(--font-family);
+}
+
+/* Conteneurs principaux */
+.signup-container,
+.login-container,
+.verification-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e3a8a 0%, #fbbf24 100%);
+  padding: 20px;
+}
+
+.signup-card,
+.login-card,
+.verification-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Titres */
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--dark-color);
+  font-weight: 600;
+  font-family: var(--font-family);
+}
+
+h4 {
+  color: var(--primary-color);
+  margin: 1.5rem 0 1rem 0;
+  font-weight: 500;
+  border-bottom: 2px solid var(--secondary-color);
+  padding-bottom: 0.5rem;
+  font-family: var(--font-family);
+}
+
+/* Sections du formulaire */
+.form-section {
+  margin-bottom: 2rem;
+}
+
+.form-section:last-child {
+  margin-bottom: 1rem;
+}
+
+/* Groupes de champs */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Labels */
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--dark-color);
+  font-family: var(--font-family);
+}
+
+.required {
+  color: var(--danger-color);
+}
+
+/* Champs de saisie */
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger-color);
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+/* Champ téléphone spécial */
+.phone-input {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.country-select {
+  flex: 0 0 auto;
+  min-width: 140px;
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--border-radius);
+  background-color: white;
+  font-size: 0.9rem;
+  font-family: var(--font-family);
+}
+
+.phone-number {
+  flex: 1;
+}
+
+/* Boutons - CORRECTION DE LA TRANSPARENCE */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-family: var(--font-family);
+  opacity: 1; /* Correction: assurer l'opacité par défaut */
+  background-color: var(--primary-color); /* Correction: couleur de fond par défaut */
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: rgb(47, 44, 44);
+  opacity: 1; /* Correction: opacité complète par défaut */
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #1e40af;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(30, 58, 138, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: var(--dark-color);
+  opacity: 1; /* Correction: opacité complète par défaut */
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #f59e0b;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(251, 191, 36, 0.3);
+}
+
+.btn-link {
+  background: transparent;
+  color: var(--primary-color);
+  text-decoration: underline;
+  padding: 0.5rem;
+  opacity: 1; /* Correction: opacité complète par défaut */
+}
+
+.btn-link:hover {
+  color: #1e40af;
+  background: rgba(30, 58, 138, 0.05);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Spinner de chargement */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.spinner-large {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f1f5f9;
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Messages d'alerte */
+.alert {
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+}
+
+.alert-success {
+  color: #065f46;
+  background-color: #d1fae5;
+  border-color: #a7f3d0;
+}
+
+.alert-danger {
+  color: #991b1b;
+  background-color: #fee2e2;
+  border-color: #fecaca;
+}
+
+/* Section Google */
+.google-login-section {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.divider {
+  position: relative;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.divider:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #cbd5e1;
+}
+
+.divider span {
+  background: white;
+  padding: 0 1rem;
+  color: var(--secondary-color);
+  position: relative;
+  font-weight: 500;
+  font-family: var(--font-family);
+}
+
+/* Options de formulaire */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-family);
+}
+
+.forgot-password {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-family: var(--font-family);
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+  color: #1e40af;
+}
+
+/* Liens de navigation */
+.signup-link,
+.login-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.signup-link a,
+.login-link a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-family: var(--font-family);
+}
+
+.signup-link a:hover,
+.login-link a:hover {
+  text-decoration: underline;
+  color: #1e40af;
+}
+
+/* Section de renvoi d'email */
+.resend-email-section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.resend-text {
+  margin-bottom: 0.5rem;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  font-family: var(--font-family);
+}
+
+.resend-btn {
+  font-size: 0.9rem;
+}
+
+/* Page de vérification d'email */
+.verification-loading,
+.verification-success,
+.verification-error {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.success-icon,
+.error-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.success-message,
+.error-message {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: var(--dark-color);
+  font-family: var(--font-family);
+}
+
+.countdown {
+  margin: 1rem 0;
+  color: var(--secondary-color);
+  font-style: italic;
+  font-family: var(--font-family);
+}
+
+.error-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .signup-card,
+  .login-card,
+  .verification-card {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .form-options {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .error-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    padding: 0.875rem 1.25rem;
+  }
+}
+
+/* Améliorations UX */
+.form-control:valid {
+  border-color: var(--success-color);
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+}
+
+/* Animation d'apparition */
+.signup-card,
+.login-card,
+.verification-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Améliorations supplémentaires pour les couleurs */
+.success-icon {
+  color: var(--success-color);
+}
+
+.error-icon {
+  color: var(--danger-color);
+}
+
+/* Amélioration des focus states */
+input[type="checkbox"]:focus,
+input[type="radio"]:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Style pour les liens actifs */
+a:active {
+  color: var(--secondary-color);
+}

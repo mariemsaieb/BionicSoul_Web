@@ -1,0 +1,118 @@
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 offset-lg-2 text-center">
+				<div class="breadcrumb-text">
+					<p *ngIf="!orderSuccess">Here are your cart details.</p>
+					<p *ngIf="orderSuccess">Order Placed Successfully!</p>
+					<h1 *ngIf="!orderSuccess">Cart</h1>
+					<h1 *ngIf="orderSuccess">Thank You!</h1>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- end breadcrumb section -->
+
+<!-- cart -->
+<div class="contact-from-section mt-150 mb-150 d-flex justify-content-center">
+	<div class="container text-center">
+		<div class="row justify-content-center">
+			<div class="col-lg-8 col-md-12">
+
+				<!-- Message de succès après commande -->
+				<div *ngIf="orderSuccess" class="alert alert-success" style="padding: 30px; margin-bottom: 30px; border-radius: 15px; background: linear-gradient(135deg, #28a745, #20c997); color: white; box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);">
+					<div class="text-center">
+						<i class="fas fa-check-circle" style="font-size: 4rem; margin-bottom: 20px;"></i>
+						<h2 style="margin-bottom: 20px;"> Order Successfully Placed!</h2>
+						<div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+							<p style="font-size: 1.1rem; margin-bottom: 15px;">
+								<strong> We will contact you soon to confirm details and arrange delivery.</strong><br>
+								
+							</p>
+							<p style="font-size: 1rem;">
+								 A confirmation email has been sent to our team.<br>
+							</p>
+						</div>
+						<div style="margin-top: 25px;">
+							<button class="btn" style="background: white; color: #28a745; margin: 5px 10px; padding: 12px 25px; border-radius: 25px; border: none; font-weight: bold;" (click)="continueShopping()">
+								<i class="fas fa-shopping-cart"></i> Continue Shopping / Continuer les Achats
+							</button>
+							<button class="btn" style="background: rgba(255,255,255,0.2); color: white; margin: 5px 10px; padding: 12px 25px; border-radius: 25px; border: 2px solid white; font-weight: bold;" (click)="viewOrders()">
+								<i class="fas fa-list"></i> View Orders 
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Cart Table (affiché seulement si la commande n'a pas été passée) -->
+				<div class="cart-table-wrap mx-auto" *ngIf="!orderSuccess && cart.items?.length > 0">
+					<table class="cart-table">
+						<thead class="cart-table-head">
+							<tr class="table-head-row">
+								<th class="product-remove"></th>
+								<th class="product-image">Product Image</th>
+								<th class="product-name">Name</th>
+								<!--<th class="product-price">Price</th>-->
+								<th class="product-quantity">Quantity</th>
+								<!--<th class="product-total">Total</th>-->
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="table-body-row" *ngFor="let item of cart.items">
+								<td class="product-remove"><a href="#" (click)="removeItem(item.product.id)"><i
+											class="far fa-window-close"></i></a></td>
+								<td class="product-image">
+									<img [src]="'http://localhost:8089/bionicSoul/api/products/images/' + item.product.imageUrl"
+										alt="{{ item.product.name }}">
+								</td>
+								<td class="product-name">{{ item.product.name }}</td>
+								<!--<td class="product-price">{{ item.product.price }}DT</td>-->
+								<td class="product-quantity"><input type="number" [(ngModel)]="item.quantity"
+										(change)="updateQuantity(item.product.id, item.quantity)" min="1"></td>
+								<!--<td class="product-total">{{ item.product.price * item.quantity }}DT</td>-->
+							</tr>
+						</tbody>
+					</table><br>
+
+					<!--<div class="cart-total mt-4">
+						<h3>Total: {{ cartTotal }}DT</h3>
+					</div>-->
+
+					<div class="cart-buttons mt-4 text-center">
+						<a class="boxed-btn" (click)="placeOrder()">
+							<i class="fas fa-shopping-cart"></i> Obtenir un devis
+						</a>
+					</div>
+				</div>
+
+				<!-- Panier vide (affiché seulement si la commande n'a pas été passée) -->
+				<div *ngIf="!orderSuccess && (!cart.items || cart.items?.length === 0)" class="text-center" style="padding: 50px;">
+					<i class="fas fa-shopping-cart" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+					<h3 style="color: #666; margin-bottom: 20px;">Your cart is empty </h3>
+					<p style="color: #888; margin-bottom: 30px;">Add some products to get started </p>
+					<a class="boxed-btn" routerLink="/shop">
+						<i class="fas fa-shopping-bag"></i> Shop Now 
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- logo carousel -->
+<div class="logo-carousel-section">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-12">
+				<div class="logo-carousel-inner">
+					<div class="single-logo-item">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- end logo carousel -->
